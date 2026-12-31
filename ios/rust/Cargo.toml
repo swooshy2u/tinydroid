@@ -1,0 +1,13 @@
+[package]
+name = "tinydroid-ios"
+version = "0.11.5"
+edition = "2021"
+license = "PolyForm-Noncommercial-1.0.0"
+
+[lib]
+name = "tinydroid_ios"
+crate-type = ["staticlib"]
+
+[dependencies]
+tinydroid-core = { path = "../../core", default-features = false, features = ["embedded-lifetime"] }
+libc = "0.2"
