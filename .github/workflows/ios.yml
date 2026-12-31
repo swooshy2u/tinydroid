@@ -1,0 +1,73 @@
+name: Build Tinydroid iOS IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+    paths:
+      - 'core/**'
+      - 'ios/**'
+      - 'Cargo.toml'
+      - '.github/workflows/ios.yml'
+
+jobs:
+  build-ios:
+    runs-on: macos-15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust aarch64-apple-ios target
+        run: |
+          rustup target add aarch64-apple-ios
+          rustc --version
+          cargo --version
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Download prebuilt Android 11 system image (v0.11.5)
+        run: |
+          mkdir -p ios/Resources
+          curl -fL "https://github.com/zhinea/tinydroid/releases/download/v0.11.5/tinydroid-v0.11.5-linux-x86_64.tar.xz" -o /tmp/tinydroid-linux.tar.xz
+          tar -xJf /tmp/tinydroid-linux.tar.xz -C /tmp
+          cp -R /tmp/tinydroid-linux-x86_64/image ios/Resources/image
+          cp ios/Hardware/apple.dex ios/Resources/image/system/framework/apple.dex
+          ls -la ios/Resources/image/system/framework
+
+      - name: Build Rust static library (aarch64-apple-ios)
+        env:
+          IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+        run: |
+          cargo build --release -p tinydroid-ios --target aarch64-apple-ios
+          ls -lh target/aarch64-apple-ios/release/libtinydroid_ios.a
+
+      - name: Generate Xcode project and build unsigned .app
+        working-directory: ios
+        run: |
+          xcodegen generate
+          xcodebuild \
+            -project Tinydroid.xcodeproj \
+            -scheme Tinydroid \
+            -configuration Release \
+            -sdk iphoneos \
+            -arch arm64 \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Package unsigned Tinydroid-iOS.ipa
+        run: |
+          mkdir -p dist/Payload
+          cp -R ios/build/Build/Products/Release-iphoneos/Tinydroid.app dist/Payload/
+          (cd dist && zip -qr ../Tinydroid-iOS.ipa Payload)
+          ls -lh Tinydroid-iOS.ipa
+
+      - name: Upload Tinydroid-iOS.ipa artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Tinydroid-iOS-IPA
+          path: Tinydroid-iOS.ipa
+          retention-days: 30
