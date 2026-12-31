@@ -51,8 +51,8 @@ cd ios && xcodegen generate && open Tinydroid.xcodeproj
 
 ```bash
 CARGO_PROFILE_DEV_OPT_LEVEL=1 cargo build --locked -p tinydroid-ios
-ios/tests/smoke.sh /absolute/path/to/image
-ios/tests/input-test.sh /absolute/path/to/image /absolute/path/to/InputProbe.apk
+bash ios/tests/smoke.sh /absolute/path/to/image
+bash ios/tests/input-test.sh /absolute/path/to/image /absolute/path/to/InputProbe.apk
 ```
 
 Сценарий извлекает TLSProbe из ios/tests/probe/Test.apks, импортирует отдельный APK и пакет из двух частей в разные временные каталоги, проверяет отрисовку экрана и создание TLS-контекста после повторных запусков. Тестовый ключ в архив исходников не входит. Для пересборки теста можно скомпилировать Home.java через javac и D8, упаковать оба манифеста через aapt2, добавить classes.dex только в base.apk и подписать оба APK одним тестовым ключом. Test.apks — ZIP с base.apk и split_config.en.apk.
