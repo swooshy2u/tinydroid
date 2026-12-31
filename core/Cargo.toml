@@ -5,6 +5,7 @@ edition = "2021"
 license = "PolyForm-Noncommercial-1.0.0"
 
 [features]
+embedded-lifetime = []
 default = ["trace"]
 trace = []
 # check on a normal machine that every read of a mapped file is announced
