@@ -1,3 +1,23 @@
+# Tinydroid for iOS
+
+An experimental iPhone port of [zhinea/tinydroid](https://github.com/zhinea/tinydroid). Run a trusted Android APK in Tinydroid or use Studio to package one APK with its own copy of the runtime. Both options include Android 11 framework components. Both IPAs are unsigned.
+
+**iPhone · arm64 · iOS 16+** · [Releases](https://github.com/swooshy2u/tinydroid/releases) · [Установка](ios/README.md) · [Studio](ios/Studio/README.md) · [BLE и камера](ios/Hardware/README.md)
+
+| Download | Use |
+| --- | --- |
+| Tinydroid-5.ipa | Install with SideStore or import into LiveContainer. Tap **APK** to open an Android app. |
+| Tinydroid-Studio-2.ipa | Export one standalone IPA per APK. Sign each export separately. |
+| DeviceProbe.apk | Test photo capture and BLE discovery inside Tinydroid. No account required. |
+
+For a first test, open DeviceProbe, choose **Ещё → Включить BLE** and tap **Поиск BLE / Стоп**. Use **Сделать фото** for the camera test. Swipe inward from the right edge if the controls are hidden.
+
+This build includes experimental foreground BLE central support and still photos through Android's image capture intent. The bridge was tested with simulated events. Physical hardware, payments and compatibility with individual apps remain unverified. Camera2 video and BLE peripheral mode are unavailable. Use trusted test apps without sensitive data. Do not enter banking credentials.
+
+The original authors' [license](LICENSE) and [notices](NOTICE) apply. This is an independent noncommercial port. The upstream documentation below describes the original desktop and browser versions.
+
+---
+
 <p align="center">
   <img src="assets/banner.svg" alt="Tinydroid: an entire Android emulator in 50 MB of RAM" width="100%">
 </p>

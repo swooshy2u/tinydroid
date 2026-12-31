@@ -160,6 +160,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "tinydroid-ios"
+version = "0.11.5"
+dependencies = [
+ "libc",
+ "tinydroid-core",
+]
+
+[[package]]
 name = "tinydroid-web"
 version = "0.1.0"
 dependencies = [
